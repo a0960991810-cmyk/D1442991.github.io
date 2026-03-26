@@ -3,78 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>星穹命軌占卜 | 神秘運勢預測</title>
-    <!-- 引入自訂樣式表 -->
+    <title>✨ 星象神諭占卜 ✨</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- 畫布：用來繪製星空背景 -->
-    <canvas id="starCanvas"></canvas>
-    
     <div class="container">
-        <!-- 頂部介紹區塊 -->
-        <header class="header" id="header">
-            <h1>🔮 星穹命軌占卜 🔮</h1>
-            <p>在繁星的指引下，揭開你今日的命運面紗。<br>請在心中默念你想詢問的事物，然後觸碰水晶球...</p>
-        </header>
-
-        <!-- 互動區塊：水晶球 -->
+        <div class="header">
+            <h1>✨ 星象神諭占卜 ✨</h1>
+            <p>探索宇宙的指引，揭開你今日的運勢面紗</p>
+        </div>
+        
         <div class="interaction-area" id="interactionArea">
-            <div class="crystal-ball-container" id="drawBtn">
-                <div class="crystal-ball">
-                    <div class="glow"></div>
-                    <div class="core">✨</div>
-                </div>
-                <div class="base"></div>
-                <div class="instruction">點擊占卜</div>
-            </div>
+            <div class="crystal-ball">🔮</div>
+            <button id="drawBtn" class="primary-btn">抽取今日運勢</button>
         </div>
 
-        <!-- 占卜結果顯示區塊 -->
         <div class="result-area hidden" id="resultArea">
-            <div class="result-header">
-                <h2 id="resultName">--</h2>
-                <div class="badge">今日運勢</div>
-            </div>
+            <h2 id="resultTitle" class="result-title"></h2>
             
-            <p class="summary" id="resultSummary">--</p>
-            
-            <div class="details-grid">
-                <div class="detail-card">
-                    <div class="card-icon">💼</div>
-                    <h3>事業與工作</h3>
-                    <p id="resultWork">--</p>
+            <div class="result-details">
+                <div class="category">
+                    <span class="icon">💼</span>
+                    <span class="label">工作：</span>
+                    <span class="text" id="workResult"></span>
                 </div>
-                <div class="detail-card">
-                    <div class="card-icon">📚</div>
-                    <h3>學習與智慧</h3>
-                    <p id="resultStudy">--</p>
+                <div class="category">
+                    <span class="icon">📚</span>
+                    <span class="label">學業：</span>
+                    <span class="text" id="studyResult"></span>
                 </div>
-                <div class="detail-card">
-                    <div class="card-icon">❤️</div>
-                    <h3>愛情與人際</h3>
-                    <p id="resultLove">--</p>
+                <div class="category">
+                    <span class="icon">❤️</span>
+                    <span class="label">愛情：</span>
+                    <span class="text" id="loveResult"></span>
                 </div>
-                <div class="detail-card">
-                    <div class="card-icon">💰</div>
-                    <h3>財富與金錢</h3>
-                    <p id="resultMoney">--</p>
+                <div class="category">
+                    <span class="icon">💰</span>
+                    <span class="label">金錢：</span>
+                    <span class="text" id="moneyResult"></span>
                 </div>
             </div>
 
-            <div class="conclusion-box">
-                <span class="quote-mark">❝</span>
-                <p id="resultConclusion">--</p>
-                <span class="quote-mark">❞</span>
-            </div>
-
-            <button class="retry-btn" id="retryBtn">
-                <span class="icon">🔄</span> 重新連結星軌
-            </button>
+            <p id="closingSentence" class="closing-sentence"></p>
+            
+            <button id="retryBtn" class="secondary-btn">再占卜一次</button>
         </div>
     </div>
-
-    <!-- 載入互動邏輯 -->
     <script src="script.js"></script>
 </body>
 </html>
